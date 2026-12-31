@@ -16,6 +16,7 @@ let R = null,
     view: 'Grid',
     speed: 'Normal',
     theme: '',
+    lang: '',
   };
 try {
   st = { ...st, ...JSON.parse(localStorage.panelka || '{}') };
