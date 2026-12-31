@@ -3,14 +3,14 @@ const catalog = () => {
     g = f.g || {},
     q = $('hs').value.trim().toLowerCase();
   $('filters').innerHTML =
-    `<div class="row"><span>Kind</span>${chips('kind', ['Any', ...KINDS], f.kind || 'Any')}</div><div class="row"><span>Mood</span>${chips('fm', MOODS, f.mood || 'Any')}</div><div class="row"><span>Status</span>${chips('stat', ['Any', 'Ongoing', 'Complete'], f.stat || 'Any')}</div><div class="row"><span>Genre</span>${GEN()
+    `<div class="row"><span>${tr('Kind')}</span>${chips('kind', ['Any', ...KINDS], f.kind || 'Any')}</div><div class="row"><span>${tr('Mood')}</span>${chips('fm', MOODS, f.mood || 'Any')}</div><div class="row"><span>${tr('Status')}</span>${chips('stat', ['Any', 'Ongoing', 'Complete'], f.stat || 'Any')}</div><div class="row"><span>${tr('Genre')}</span>${GEN()
       .map(
         ([x]) =>
-          `<button class="c" data-a="gen" data-v="${esc(x)}" data-s="${g[x] || 0}" aria-label="${esc(x)}${['', ', included', ', excluded'][g[x] || 0]}">${esc(x)}</button>`,
+          `<button class="c" data-a="gen" data-v="${esc(x)}" data-s="${g[x] || 0}" aria-label="${esc(tr(x))}${['', ', ' + tr('included'), ', ' + tr('excluded')][g[x] || 0]}">${esc(tr(x))}</button>`,
       )
       .join(
         '',
-      )}</div><p style="font-size:14px;color:var(--soft)">Genres: tap once to include, twice to exclude, three times to clear.</p>`;
+      )}</div><p style="font-size:14px;color:var(--soft)">${tr('Genres: tap once to include, twice to exclude, three times to clear.')}</p>`;
   $('view').innerHTML = chips('view', ['Grid', 'List'], st.view);
   const ok = (v, t) => !v || v === 'Any' || t(v),
     l = STORIES.filter(
@@ -23,12 +23,11 @@ const catalog = () => {
     );
   if ($('sort').value === 'az') l.sort((a, b) => a.title.localeCompare(b.title));
   if ($('sort').value === 'long') l.sort((a, b) => b.chapters.length - a.chapters.length);
-  $('count').textContent =
-    (l.length === 1 ? '1 title' : l.length + ' titles') + (q ? ` for “${$('hs').value.trim()}”` : '');
+  $('count').textContent = tr('{n} titles', { n: l.length }) + (q ? `: “${$('hs').value.trim()}”` : '');
   const ls = st.view === 'List';
   $('list').className = ls ? '' : 'grid';
   $('list').innerHTML = l.map((s) => (ls ? row(s) : card(s))).join('');
   if (!l.length)
     $('list').innerHTML =
-      '<div class="none" style="grid-column:1/-1"><h3>No titles match</h3><p>Try a shorter search or remove a filter.</p><button class="b" data-a="clear">Clear filters</button></div>';
+      `<div class="none" style="grid-column:1/-1"><h3>${tr('No titles match')}</h3><p>${tr('Try a shorter search or remove a filter.')}</p><button class="b" data-a="clear">${tr('Clear filters')}</button></div>`;
 };
