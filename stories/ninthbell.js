@@ -1,0 +1,48 @@
+STORIES.push({
+  id: 'ninthbell',
+  title: 'Ninth Bell',
+  format: 'Manga',
+  rtl: 1,
+  mood: ['Tense'],
+  genre: ['Horror', 'Mystery'],
+  status: 'Ongoing',
+  scene: 'mount',
+  pal: ['#2a1e3c', '#a3324a', '#5a2443', '#371832', '#1b0c1d', '#ffd9c2'],
+  about:
+    'The tower bell must ring eight times a night. The new keeper is told one rule: never let it ring nine.',
+  cast: { A: { hair: 0, hc: '#1c1826', fit: '#4d5b7c' }, B: { hair: 4, hc: '#d8d0c8', fit: '#7a2f3c' } },
+  chapters: [
+    {
+      n: 1,
+      name: 'The rule',
+      panels: [
+        'mount|b.|* The tower stood where the road gave up.',
+        "room|A.B.|B: Eight rings. Then you stop. / A: And if I don't?",
+        'plain|B_|B: You will stop.',
+        'mount||* First night.',
+        'room|A.|# DONG / A: Six. Seven.',
+        'plain|A_|# DONG / A: Eight. Done.',
+        'mount|a.|* The rope kept moving.',
+        "plain|A!|A: I'm not pulling it.",
+        'speed|A>|A: Stop. STOP!',
+        'room|A!|* He held it with both hands until dawn.',
+        'room|A-B.|A: Something was pulling back. / B: Yes.',
+        'plain|B-|B: Tonight it knows your weight.',
+      ],
+    },
+    {
+      n: 2,
+      name: 'Below the rope',
+      panels: [
+        'cave|a.|* The rope went down further than the tower went up.',
+        'cave|A.|A: Hello?',
+        'cave||# ...hello?',
+        'plain|A!|* It used his voice.',
+        'cave|A>|A: Why do you want nine?',
+        'cave||* Because someone down here is counting.',
+        'plain|A!|A: Who?',
+        'cave|b-|B: I was the keeper before me.',
+      ],
+    },
+  ],
+});
