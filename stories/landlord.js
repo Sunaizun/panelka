@@ -1,0 +1,48 @@
+STORIES.push({
+  id: 'landlord',
+  title: 'Level One Landlord',
+  format: 'Manhwa',
+  tall: 1,
+  mood: ['Funny'],
+  genre: ['Fantasy', 'Slice of life'],
+  status: 'Ongoing',
+  scene: 'cave',
+  pal: ['#3c2468', '#8b3f8f', '#5a2f80', '#3a1d5c', '#22103d', '#ffb84a'],
+  about:
+    'A dungeon opens under an old apartment block. The hero guild wants to raid it. The landlord wants to know who is paying rent.',
+  cast: { A: { hair: 5, hc: '#6b4a3a', fit: '#f0a030' }, B: { kind: 'beast', fit: '#6fcf6a' } },
+  chapters: [
+    {
+      n: 1,
+      name: 'Rent is due',
+      panels: [
+        'city||* Building 14. Hot water on Tuesdays.',
+        'room|A.|A: Why is the basement glowing?',
+        'cave|a!|# GRRRRUM',
+        'cave|B>|B: MORTAL. YOU STAND IN THE HALL OF RUIN.',
+        'cave|A>|A: This is the bicycle storage.',
+        'cave|B!|B: ...It is?',
+        'cave|A>B!|A: How many of you live here? / B: Two hundred.',
+        'plain|A!|A: Two HUNDRED?',
+        'plain|A_|* He did the maths.',
+        'cave|A+B.|A: First month and a deposit. / B: We have gold.',
+        'plain|A+|A: Gold is fine.',
+        'city||* Building 14. Hot water every day now.',
+      ],
+    },
+    {
+      n: 2,
+      name: 'A noise complaint',
+      panels: [
+        'room|A.|# BOOM / A: It is eleven at night.',
+        'cave|a>|A: Who is casting fireball?',
+        'cave|B-|B: Heroes. They kicked the door in.',
+        'plain|A>|A: They kicked my DOOR in?',
+        'cave|A>|A: Doors cost money, hero.',
+        'speed|A>|# INVOICE!',
+        'cave|B!|B: He defeated them with paper.',
+        'city|a+b+|* New rule: guests ring the bell.',
+      ],
+    },
+  ],
+});
