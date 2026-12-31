@@ -36,7 +36,11 @@ const collections = (id) => {
 };
 const row = (s) =>
   `<div class="li"><a href="#t-${s.id}" tabindex="-1" aria-hidden="true">${cover(s)}</a><div><h3><a href="#t-${s.id}">${esc(s.title)}</a></h3><small>${tr(s.format)}, ${tr(s.status).toLowerCase()}, ${chN(s)}</small><p>${esc(s.about)}</p><small>${s.genre.map((x) => esc(tr(x))).join(', ')}</small></div><a class="b f" href="#r-${s.id}-${nextCh(s)}">${prog(s) && part(s) < 100 ? tr('Continue') : tr('Read')}</a></div>`;
-const match = (q) => (s) => [s.title, s.format, ...s.genre, ...s.mood].join(' ').toLowerCase().includes(q);
+const match = (q) => (s) =>
+  [s.title, ...[s.format, ...s.genre, ...s.mood].flatMap((x) => [x, tr(x)])]
+    .join(' ')
+    .toLowerCase()
+    .includes(q);
 const home = () => {
   const cells = STORIES.slice(0, 8).map(
     (s) =>

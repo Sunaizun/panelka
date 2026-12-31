@@ -176,9 +176,9 @@ const sug = () => {
       l
         .map(
           (s) =>
-            `<a href="#t-${s.id}">${cover(s)}<span><b>${esc(s.title)}</b><small>${s.format}, ${s.genre.map(esc).join(', ')}</small></span></a>`,
+            `<a href="#t-${s.id}">${cover(s)}<span><b>${esc(s.title)}</b><small>${tr(s.format)}, ${s.genre.map((x) => esc(tr(x))).join(', ')}</small></span></a>`,
         )
-        .join('') || '<p>No titles match. Try a genre, such as horror.</p>';
+        .join('') || `<p>${tr('No titles match. Try a genre, such as horror.')}</p>`;
   }
 };
 $('hs').addEventListener('input', sug);
