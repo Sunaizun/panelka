@@ -1,0 +1,124 @@
+header {
+  background: var(--sky);
+  color: var(--ink);
+}
+header .w {
+  display: flex;
+  align-items: center;
+  gap: 6px 18px;
+  min-height: 68px;
+}
+.logo {
+  font:
+    800 21px Unbounded,
+    'Arial Black',
+    sans-serif;
+  text-decoration: none;
+  padding: 12px 0;
+}
+nav {
+  display: flex;
+}
+nav a {
+  padding: 10px 11px;
+  text-decoration: none;
+  font-weight: 500;
+  border-bottom: 3px solid transparent;
+}
+nav a[aria-current] {
+  border-color: var(--ink);
+  font-weight: 700;
+}
+.seek {
+  flex: 1;
+  position: relative;
+}
+.seek input {
+  width: 100%;
+  min-height: 46px;
+  padding: 0 14px;
+  border: 2px solid var(--ink);
+  border-radius: 4px;
+  background: var(--bg);
+}
+#sug {
+  position: absolute;
+  z-index: 5;
+  inset: calc(100% + 4px) 0 auto;
+  background: var(--bg);
+  border: 2px solid var(--ink);
+}
+#sug a {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 8px 12px;
+  text-decoration: none;
+}
+#sug a:hover,
+#sug a:focus {
+  background: var(--field);
+}
+#sug .cov {
+  width: 38px;
+  flex: none;
+}
+#sug .cov strong {
+  display: none;
+}
+#sug small {
+  display: block;
+  color: var(--soft);
+  font-size: 14px;
+}
+#sug p {
+  padding: 12px;
+}
+.ic {
+  width: 46px;
+  height: 46px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border: 2px solid var(--ink);
+  border-radius: 4px;
+  background: none;
+  cursor: pointer;
+}
+.ic svg,
+.rb svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+@media (max-width: 760px) {
+  header .w {
+    gap: 10px;
+  }
+  .logo {
+    font-size: 17px;
+  }
+  body {
+    padding-bottom: calc(58px + env(safe-area-inset-bottom, 0px));
+  }
+  nav {
+    position: fixed;
+    z-index: 4;
+    inset: auto 0 0;
+    background: var(--bg);
+    border-top: 2px solid var(--ink);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  nav a {
+    flex: 1;
+    text-align: center;
+    padding: 15px 2px 12px;
+    font-size: 14px;
+    border-bottom: 0;
+    border-top: 3px solid transparent;
+  }
+}
