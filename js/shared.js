@@ -2,7 +2,7 @@
 const MOODS = ['Any', 'Warm', 'Funny', 'Tense', 'Strange'],
   KINDS = ['Manga', 'Manhwa', 'Manhua', 'Comic'];
 let mood = 'Any';
-const chN = (s) => s.chapters.length + (s.chapters.length > 1 ? ' chapters' : ' chapter');
+const chN = (s) => tr('{n} chapters', { n: s.chapters.length });
 const prog = (s) => st.prog[s.id],
   part = (s) => {
     const p = prog(s);
@@ -17,10 +17,10 @@ const nextCh = (s) => {
   return p.ch < s.chapters.length ? p.ch + 1 : 1;
 };
 const card = (s, go) =>
-  `<a class="card" href="#${go ? `r-${s.id}-${nextCh(s)}` : 't-' + s.id}">${cover(s)}<b>${esc(s.title)}</b><small>${go ? `Chapter ${nextCh(s)}` : `${s.format}, ${chN(s)}`}</small>${prog(s) ? `<span class="bar" role="img" aria-label="${part(s)} percent read"><i style="width:${part(s)}%"></i></span>` : ''}</a>`;
+  `<a class="card" href="#${go ? `r-${s.id}-${nextCh(s)}` : 't-' + s.id}">${cover(s)}<b>${esc(s.title)}</b><small>${go ? tr('Chapter {n}', { n: nextCh(s) }) : `${s.format}, ${chN(s)}`}</small>${prog(s) ? `<span class="bar" role="img" aria-label="${tr('{n}% read', { n: part(s) })}"><i style="width:${part(s)}%"></i></span>` : ''}</a>`;
 const chips = (n, list, on) =>
   list
-    .map((x) => `<button class="c" data-a="${n}" data-v="${x}" aria-pressed="${x === on}">${x}</button>`)
+    .map((x) => `<button class="c" data-a="${n}" data-v="${x}" aria-pressed="${x === on}">${tr(x)}</button>`)
     .join('');
 const going = () => STORIES.filter((s) => prog(s) && part(s) < 100).sort((a, b) => prog(b).t - prog(a).t);
 const lights = () => {
