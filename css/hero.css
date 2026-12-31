@@ -1,0 +1,152 @@
+.hero {
+  background: linear-gradient(var(--sky), var(--sky2));
+  overflow: hidden;
+  position: relative;
+}
+.hero .w {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 8fr);
+  gap: clamp(20px, 4vw, 56px);
+  align-items: end;
+  position: relative;
+}
+.say {
+  align-self: center;
+  padding-block: 28px 48px;
+  display: grid;
+  gap: 20px;
+}
+.say h1 {
+  font-size: clamp(30px, 3.5vw, 46px);
+  line-height: 1.08;
+}
+.say p {
+  font-size: 17px;
+}
+.far {
+  position: absolute;
+  inset: auto 0 0;
+  width: 100%;
+  height: 30%;
+  opacity: 0.45;
+}
+.house {
+  position: relative;
+  margin-top: 62px;
+}
+.roof {
+  position: absolute;
+  bottom: 100%;
+  left: 0;
+  width: 100%;
+  height: 58px;
+}
+.block {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  background: var(--seam);
+  gap: 3px;
+  border: 3px solid var(--seam);
+  border-bottom: 0;
+}
+.cell {
+  background: var(--wall);
+  padding: clamp(8px, 1.1vw, 14px) clamp(8px, 1.1vw, 14px) 8px;
+  text-decoration: none;
+  display: block;
+  border: 0;
+  text-align: left;
+  cursor: pointer;
+  width: 100%;
+}
+.win {
+  position: relative;
+  display: block;
+  aspect-ratio: 3/2;
+  border: 4px solid #fff;
+  outline: 2px solid var(--seam);
+  overflow: hidden;
+  background: #1a1438;
+}
+.win svg {
+  width: 100%;
+  height: 100%;
+  transition: opacity 0.35s;
+}
+.win::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-left: 4px solid #fff;
+  left: calc(50% - 2px);
+}
+.win::before {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  inset: auto 0 0;
+  height: 0;
+}
+.sill {
+  display: block;
+  height: 7px;
+  margin: 0 -4px 7px;
+  background: var(--seam);
+}
+.cell b {
+  display: block;
+  font-size: 14px;
+  line-height: 1.25;
+}
+.cell small {
+  font-size: 13px;
+  color: var(--ink);
+}
+.cell.off svg {
+  opacity: 0.13;
+}
+.cell.off b,
+.cell.off small {
+  opacity: 0.55;
+}
+.cell:hover .win,
+.cell:focus-visible .win {
+  border-color: var(--lit);
+}
+.door .win {
+  background: var(--lit);
+  border-color: #7a2148;
+}
+.door .win::after {
+  border-color: #7a2148;
+}
+.door .win i {
+  position: absolute;
+  right: calc(50% + 12px);
+  top: 50%;
+  width: 9px;
+  height: 9px;
+  border-radius: 9px;
+  background: #7a2148;
+}
+@media (max-width: 900px) {
+  .hero .w {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+  .say {
+    padding-block: 20px 8px;
+  }
+}
+@media (max-width: 560px) {
+  .block {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .door {
+    order: 9;
+    grid-column: 1/-1;
+  }
+  .door .win {
+    aspect-ratio: 4/1;
+  }
+}
