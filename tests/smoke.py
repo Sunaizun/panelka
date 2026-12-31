@@ -8,7 +8,7 @@ ROUTES = ["home", "catalog", "collections", "c-rainy", "library", "t-landlord", 
 with sync_playwright() as p:
     browser = p.chromium.launch()
     for width in (1280, 390):
-        page = browser.new_page(viewport={"width": width, "height": 800})
+        page = browser.new_page(viewport={"width": width, "height": 800}, locale="en-US")
         errors = []
         page.on("pageerror", lambda e: errors.append(str(e)))
         for route in ROUTES:
@@ -25,6 +25,16 @@ with sync_playwright() as p:
         page.click("#bk")
         page.goto(URL + "library")
         assert "Bookmarks" in page.inner_text("#v-library")
+        page.goto(URL + "home")
+        page.select_option("#lang", "ru")
+        for route in ROUTES:
+            page.goto(URL + route)
+            page.reload()
+            page.wait_for_timeout(200)
+            assert page.evaluate("document.documentElement.scrollWidth") <= width, f"{route} is too wide in Russian"
+        page.goto(URL + "catalog")
+        page.fill("#hs", "ужасы")
+        assert page.inner_text("#count").startswith("1 тайтл")
         assert not errors, errors
     browser.close()
 print("Smoke test passed")
