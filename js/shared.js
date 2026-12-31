@@ -17,7 +17,7 @@ const nextCh = (s) => {
   return p.ch < s.chapters.length ? p.ch + 1 : 1;
 };
 const card = (s, go) =>
-  `<a class="card" href="#${go ? `r-${s.id}-${nextCh(s)}` : 't-' + s.id}">${cover(s)}<b>${esc(s.title)}</b><small>${go ? tr('Chapter {n}', { n: nextCh(s) }) : `${s.format}, ${chN(s)}`}</small>${prog(s) ? `<span class="bar" role="img" aria-label="${tr('{n}% read', { n: part(s) })}"><i style="width:${part(s)}%"></i></span>` : ''}</a>`;
+  `<a class="card" href="#${go ? `r-${s.id}-${nextCh(s)}` : 't-' + s.id}">${cover(s)}<b>${esc(s.title)}</b><small>${go ? tr('Chapter {n}', { n: nextCh(s) }) : `${tr(s.format)}, ${chN(s)}`}</small>${prog(s) ? `<span class="bar" role="img" aria-label="${tr('{n}% read', { n: part(s) })}"><i style="width:${part(s)}%"></i></span>` : ''}</a>`;
 const chips = (n, list, on) =>
   list
     .map((x) => `<button class="c" data-a="${n}" data-v="${x}" aria-pressed="${x === on}">${tr(x)}</button>`)
