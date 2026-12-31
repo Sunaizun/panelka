@@ -12,7 +12,7 @@ const build = () => {
   const add = (p, h) => R.items.push({ p, h });
   if (c.pages)
     return c.pages.forEach((u, i) =>
-      add(i, `<img src="${esc(u)}" alt="Page ${i + 1}" ${i > 2 ? 'loading="lazy"' : ''}>`),
+      add(i, `<img src="${esc(u)}" alt="${tr('page {n}', { n: i + 1 })}" ${i > 2 ? 'loading="lazy"' : ''}>`),
     );
   const P = c.panels,
     key = (i) => s.id + c.n + '-' + i,
@@ -65,7 +65,7 @@ const mark = (i) => {
   const n = R.items.length,
     end = i >= n;
   $('seek').value = i;
-  $('pos').textContent = end ? 'End' : `${i + 1} / ${n}`;
+  $('pos').textContent = end ? tr('End') : `${i + 1} / ${n}`;
   $('pv').disabled = !i;
   $('nx').disabled = end;
   const hit = !end && here();
@@ -104,7 +104,7 @@ const draw = () => {
   $('reader').style.setProperty('--ri', st.bg === 'White' ? '#221a45' : '#fff');
   box.innerHTML =
     R.items.map((x) => `<div dir="ltr">${x.h}</div>`).join('') +
-    `<div class="end" dir="ltr"><div><h2>End of chapter ${c.n}</h2>${n ? `<a class="b f" href="#r-${s.id}-${n.n}">Read chapter ${n.n}</a>` : `<p>That is the last chapter for now.</p><a class="b f" href="#catalog">Find another story</a>`}<a class="b" href="#${s === own ? 'home' : 't-' + s.id}">${s === own ? 'Close' : 'All chapters'}</a></div></div>`;
+    `<div class="end" dir="ltr"><div><h2>${tr('End of chapter {n}', { n: c.n })}</h2>${n ? `<a class="b f" href="#r-${s.id}-${n.n}">${tr('Read chapter {n}', { n: n.n })}</a>` : `<p>${tr('That is the last chapter for now.')}</p><a class="b f" href="#catalog">${tr('Find another story')}</a>`}<a class="b" href="#${s === own ? 'home' : 't-' + s.id}">${s === own ? tr('Close') : tr('All chapters')}</a></div></div>`;
   $('seek').max = R.items.length;
   let i = 0;
   R.items.forEach((x, j) => {
@@ -115,7 +115,7 @@ const draw = () => {
 };
 const settings = () => {
   const g = (t, n, l, on) =>
-    `<div><p>${t}</p><div class="row">${l.map(([v, x]) => `<button class="c" data-a="${n}" data-v="${v}" aria-pressed="${v === on}">${x}</button>`).join('')}</div></div>`;
+    `<div><p>${tr(t)}</p><div class="row">${l.map(([v, x]) => `<button class="c" data-a="${n}" data-v="${v}" aria-pressed="${v === on}">${tr(x)}</button>`).join('')}</div></div>`;
   $('set').innerHTML =
     g(
       'Show',
@@ -151,7 +151,7 @@ const settings = () => {
       ['Slow', 'Normal', 'Fast'].map((x) => [x, x]),
       st.speed,
     ) +
-    '<span style="font-size:14px">Tap the middle of the screen to hide the bars. Arrow keys turn pages.</span>';
+    `<span style="font-size:14px">${tr('Tap the middle of the screen to hide the bars. Arrow keys turn pages.')}</span>`;
 };
 const openR = (s, n) => {
   const c = s.chapters.find((x) => x.n === n) || s.chapters[0],

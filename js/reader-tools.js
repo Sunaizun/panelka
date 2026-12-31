@@ -30,7 +30,8 @@ const start = () => {
 };
 const toc = () => {
   const m = st.marks.filter((x) => x.id === R.s.id);
-  $('toc').innerHTML = `<h3>Contents</h3>${chList(R.s)}${m.length ? `<h3>Bookmarks</h3>${marks(m)}` : ''}`;
+  $('toc').innerHTML =
+    `<h3>${tr('Contents')}</h3>${chList(R.s)}${m.length ? `<h3>${tr('Bookmarks')}</h3>${marks(m)}` : ''}`;
 };
 const step = (d) => {
   if (R.mode === 'scroll')
