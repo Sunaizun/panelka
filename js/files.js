@@ -15,7 +15,7 @@ $('files').addEventListener('change', async (e) => {
   const fs = [...e.target.files].sort(natural);
   e.target.value = '';
   if (!fs.length) return;
-  $('fmsg').textContent = 'Opening…';
+  $('fmsg').textContent = tr('Opening…');
   try {
     let out = [];
     for (const f of fs) {
@@ -31,7 +31,7 @@ $('files').addEventListener('change', async (e) => {
       } else if (f.type.startsWith('image/')) out.push(f);
     }
     if (!out.length) {
-      $('fmsg').textContent = 'No page images found. Choose a CBZ, a ZIP or image files.';
+      $('fmsg').textContent = tr('No page images found. Choose a CBZ, a ZIP or image files.');
       return;
     }
     if (own) own.chapters[0].pages.forEach((u) => URL.revokeObjectURL(u));
@@ -44,6 +44,6 @@ $('files').addEventListener('change', async (e) => {
     if (location.hash === '#r-myfile-1') route();
     else location.hash = 'r-myfile-1';
   } catch {
-    $('fmsg').textContent = 'That file could not be opened. Check that it is a CBZ or ZIP and try again.';
+    $('fmsg').textContent = tr('That file could not be opened. Check that it is a CBZ or ZIP and try again.');
   }
 });
