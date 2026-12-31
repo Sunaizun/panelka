@@ -122,3 +122,23 @@ nav a[aria-current] {
     border-top: 3px solid transparent;
   }
 }
+
+#lang {
+  flex: none;
+  min-height: 46px;
+  background: none;
+}
+#lang option {
+  background: var(--bg);
+}
+@media (max-width: 480px) {
+  .logo {
+    font-size: 15px;
+  }
+  header .w {
+    gap: 7px;
+  }
+  #lang {
+    padding: 0 4px;
+  }
+}

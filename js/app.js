@@ -198,6 +198,15 @@ hot?.ready?.((d) => {
   }
 });
 $('sort').addEventListener('change', catalog);
+$('lang').innerHTML = Object.entries(I18N)
+  .map(([k, d]) => `<option value="${k}" ${k === lang() ? 'selected' : ''}>${d.name}</option>`)
+  .join('');
+$('lang').addEventListener('change', (e) => {
+  st.lang = e.target.value;
+  keep();
+  translatePage();
+  route();
+});
 if (!$('fs').requestFullscreen) $('fs').hidden = true;
 const route = () => {
   const h = location.hash.slice(1),
