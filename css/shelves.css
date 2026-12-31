@@ -1,0 +1,124 @@
+.sec {
+  padding-block: clamp(36px, 5vw, 64px);
+}
+.kinds {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 28px;
+  margin-top: 26px;
+}
+.kinds h3 {
+  margin-bottom: 6px;
+}
+.kinds > div > p {
+  color: var(--soft);
+  min-height: 4.7em;
+}
+.pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 14px;
+}
+.way {
+  width: 100%;
+  height: 74px;
+  margin-bottom: 12px;
+}
+@media (max-width: 900px) {
+  .kinds {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (max-width: 480px) {
+  .kinds {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .kinds > div > p {
+    min-height: 0;
+  }
+}
+.cov {
+  display: block;
+  position: relative;
+  aspect-ratio: 2/3;
+  overflow: hidden;
+  container-type: inline-size;
+  background: #221a45;
+}
+.cov svg,
+.cov img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.cov strong {
+  position: absolute;
+  inset: 7cqw 7cqw auto;
+  font:
+    800 11.5cqw/1.05 Unbounded,
+    'Arial Black',
+    sans-serif;
+  color: #fff;
+  -webkit-text-stroke: 2.6cqw #1b1236;
+  paint-order: stroke fill;
+  text-wrap: balance;
+}
+.card {
+  text-decoration: none;
+  display: block;
+}
+.card b {
+  display: block;
+  line-height: 1.25;
+  margin-top: 10px;
+}
+.card small {
+  font-size: 14px;
+  color: var(--soft);
+}
+.card:hover b {
+  text-decoration: underline;
+}
+.bar {
+  display: block;
+  height: 6px;
+  background: var(--line);
+  margin-top: 8px;
+}
+.bar i {
+  display: block;
+  height: 100%;
+  background: #e2357a;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 150px), 1fr));
+  gap: 26px 18px;
+}
+@media (min-width: 900px) {
+  .grid {
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  }
+}
+@media (max-width: 480px) {
+  .grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+.own {
+  background: var(--lit);
+  color: #221a45;
+}
+.own .w {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px 40px;
+  align-items: center;
+  justify-content: space-between;
+}
+.own .b {
+  border-color: #221a45;
+  background: #221a45;
+  color: #fff;
+}
