@@ -24,7 +24,7 @@ select {
   background: var(--bg);
 }
 .tools .row > span {
-  flex: 0 0 72px;
+  flex: 0 0 96px;
   color: var(--soft);
 }
 @media (max-width: 560px) {
@@ -37,7 +37,7 @@ select {
     flex: none;
   }
   .tools .row > span {
-    width: 56px;
+    width: 86px;
   }
   #fs {
     display: none;
