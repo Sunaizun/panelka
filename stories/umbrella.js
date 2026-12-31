@@ -1,0 +1,48 @@
+STORIES.push({
+  id: 'umbrella',
+  title: 'The Umbrella Repair Club',
+  format: 'Manga',
+  rtl: 1,
+  mood: ['Warm', 'Funny'],
+  genre: ['School', 'Ghosts'],
+  status: 'Ongoing',
+  scene: 'rain',
+  pal: ['#4f7fb5', '#a9d0e0', '#7b9fc4', '#50709f', '#2f4470', '#fff0b8'],
+  about:
+    'Three students, one leaking clubroom and a box of broken umbrellas. Then one of the umbrellas asks to be taken home.',
+  cast: { A: { hair: 1, hc: '#33243f', fit: '#e8556d' }, B: { kind: 'ghost', fit: '#dff3ff' } },
+  chapters: [
+    {
+      n: 1,
+      name: 'Lost property',
+      panels: [
+        'rain||* It rains 140 days a year here. / # SHAAAA',
+        'room|A.|A: Forty-one broken umbrellas.',
+        'room|A>|A: And one member. Me.',
+        'shelf|a.|* The Umbrella Repair Club is not popular.',
+        "shelf|A.|A: You're an old one. Who left you?",
+        'plain|A!|# CLICK',
+        'room|A!B.|B: Excuse me. / A: AAAH!',
+        'rain|b-|B: I was left on a train in 1987.',
+        'room|B-|B: I would like to go home.',
+        'room|A_|A: I only fix handles.',
+        'plain|A+|A: ...But I do have a train pass.',
+        'rain|a+b+|* Club membership: two.',
+      ],
+    },
+    {
+      n: 2,
+      name: 'The 5:40 train',
+      panels: [
+        'train|A.B.|A: Do you remember the station? / B: It had a yellow clock.',
+        'train|A-|A: They all had yellow clocks.',
+        'rain||* Six stations. No clock.',
+        'train|B-|B: Perhaps it is gone.',
+        'city|a.b.|* The seventh stop.',
+        'plain|A!|A: There. Over the bakery!',
+        "shelf|A+B!|A: It's a clock shop now. / B: They kept it.",
+        'rain|b+|B: Would you mend one more thing? My owner.',
+      ],
+    },
+  ],
+});
